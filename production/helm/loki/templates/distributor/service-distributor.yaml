@@ -33,7 +33,5 @@ spec:
       {{- end }}
   selector:
     {{- include "loki.distributorSelectorLabels" . | nindent 4 }}
-{{- if .Values.distributor.trafficDistribution }}
-  trafficDistribution: {{ .Values.distributor.trafficDistribution }}
-{{- end }}
+  {{ include "loki.serviceTrafficDistribution" (dict "ctx" . "override" .Values.distributor.trafficDistribution) | nindent 2 }}
 {{- end -}}

@@ -36,4 +36,5 @@ spec:
     {{- include "loki.ingesterSelectorLabels" . | nindent 4 }}
     name: {{ include "loki.prefixIngesterName" . }}ingester-zone-c
     rollout-group: {{ include "loki.prefixRolloutGroup" . }}ingester
+  {{ include "loki.serviceTrafficDistribution" (dict "ctx" .) | nindent 2 }}
 {{- end -}}

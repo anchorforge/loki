@@ -43,4 +43,5 @@ spec:
       {{- end }}
   selector:
     {{- include "loki.bloomBuilderSelectorLabels" . | nindent 4 }}
+  {{ include "loki.serviceTrafficDistribution" (dict "ctx" .) | nindent 2 }}
 {{- end -}}

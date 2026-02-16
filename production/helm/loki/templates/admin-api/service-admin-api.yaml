@@ -27,4 +27,5 @@ spec:
       targetPort: grpc
   selector:
     {{- include "enterprise-logs.adminApiSelectorLabels" . | nindent 4 }}
+  {{ include "loki.serviceTrafficDistribution" (dict "ctx" .) | nindent 2 }}
 {{- end }}

@@ -157,6 +157,22 @@ Create the name of the service account to use
 {{- end -}}
 
 {{/*
+Compute effective trafficDistribution for Services.
+Params:
+  ctx = . context
+  override = optional component-specific value
+*/}}
+{{- define "loki.serviceTrafficDistribution" -}}
+{{- $trafficDistribution := default "PreferSameZone" .ctx.Values.loki.trafficDistribution -}}
+{{- if .override -}}
+{{- $trafficDistribution = .override -}}
+{{- end -}}
+{{- if $trafficDistribution -}}
+trafficDistribution: {{ $trafficDistribution }}
+{{- end -}}
+{{- end -}}
+
+{{/*
 Base template for building docker image reference
 */}}
 {{- define "loki.baseImage" }}

@@ -96,6 +96,8 @@ loki:
   serviceAnnotations: {}
   # -- Common labels for all services
   serviceLabels: {}
+  # -- Common trafficDistribution for all services
+  trafficDistribution: PreferSameZone
   # -- The number of old ReplicaSets to retain to allow rollback
   revisionHistoryLimit: 10
   # -- The SecurityContext for Loki pods
