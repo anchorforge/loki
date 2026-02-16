@@ -37,4 +37,5 @@ spec:
     {{- with .Values.singleBinary.selectorLabels }}
       {{- tpl (toYaml .) $ | nindent 4 }}
     {{- end }}
+  {{ include "loki.serviceTrafficDistribution" (dict "ctx" .) | nindent 2 }}
 {{- end }}

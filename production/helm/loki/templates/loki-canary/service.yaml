@@ -30,5 +30,6 @@ spec:
       protocol: TCP
   selector:
     {{- include "loki-canary.selectorLabels" $ | nindent 4 }}
+  {{ include "loki.serviceTrafficDistribution" (dict "ctx" $ "override" .service.trafficDistribution) | nindent 2 }}
 {{- end -}}
 {{- end -}}

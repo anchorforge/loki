@@ -38,6 +38,7 @@ spec:
   selector:
     {{- include "loki.selectorLabels" $.ctx | nindent 4 }}
     app.kubernetes.io/component: "memcached-{{ $.component }}{{ include "loki.memcached.suffix" .suffix }}"
+  {{ include "loki.serviceTrafficDistribution" (dict "ctx" $.ctx "override" .service.trafficDistribution) | nindent 2 }}
 {{- end -}}
 {{- end -}}
 {{- end -}}

@@ -35,4 +35,5 @@ spec:
   selector:
     {{- include "loki.selectorLabels" . | nindent 4 }}
     app.kubernetes.io/component: compactor
+  {{ include "loki.serviceTrafficDistribution" (dict "ctx" .) | nindent 2 }}
 {{- end }}

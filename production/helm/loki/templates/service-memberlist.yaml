@@ -27,3 +27,4 @@ spec:
   selector:
     {{- include "loki.selectorLabels" . | nindent 4 }}
     app.kubernetes.io/part-of: memberlist
+  {{ include "loki.serviceTrafficDistribution" (dict "ctx" .) | nindent 2 }}

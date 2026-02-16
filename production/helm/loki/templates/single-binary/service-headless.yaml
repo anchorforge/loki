@@ -32,4 +32,5 @@ spec:
       protocol: TCP
   selector:
     {{- include "loki.selectorLabels" . | nindent 4 }}
+  {{ include "loki.serviceTrafficDistribution" (dict "ctx" .) | nindent 2 }}
 {{- end }}
